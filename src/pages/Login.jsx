@@ -34,59 +34,119 @@ export default function Login() {
     }
   }
 
-  const inputStyle = {
-    padding: "12px", border: "1px solid #d1d5db",
-    borderRadius: "8px", fontSize: "15px", width: "100%",
-    boxSizing: "border-box"
+  const fillDemo = () => {
+    setEmail("customer@snapcart.com");
+    setPassword("password123");
+    setName("Demo Shopper");
   };
 
   return (
-    <div style={{ padding: "40px 20px", maxWidth: "360px", margin: "0 auto" }}>
-      <h2 style={{ margin: "0 0 4px" }}>
-        {isSignup ? "Create account" : "Welcome back"}
-      </h2>
-      <p style={{ margin: "0 0 28px", color: "#6b7280", fontSize: "14px" }}>
-        {isSignup ? "Sign up to track your orders" : "Sign in to continue"}
-      </p>
-
-      {error && (
-        <div style={{
-          background: "#fef2f2", border: "1px solid #fca5a5",
-          borderRadius: "8px", padding: "12px", marginBottom: "16px",
-          fontSize: "13px", color: "#dc2626"
-        }}>
-          {error}
+    <div style={{ padding: "24px 16px", minHeight: "100%", display: "flex", flexDirection: "column", justifyContent: "center" }} className="animate-fade-in">
+      <div className="card" style={{ padding: "28px 20px" }}>
+        <div style={{ textAlign: "center", marginBottom: "20px" }}>
+          <div style={{
+            width: "48px",
+            height: "48px",
+            borderRadius: "14px",
+            background: "var(--primary-gradient)",
+            color: "white",
+            fontSize: "24px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            margin: "0 auto 10px",
+            boxShadow: "0 6px 16px rgba(37,99,235,0.3)"
+          }}>
+            🛒
+          </div>
+          <h2 style={{ fontSize: "20px", fontWeight: "800", margin: "0 0 4px" }}>
+            {isSignup ? "Create SnapCart Account" : "Welcome Back"}
+          </h2>
+          <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: 0 }}>
+            {isSignup ? "Sign up for quick checkout & receipts" : "Sign in to access your digital receipts"}
+          </p>
         </div>
-      )}
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        {isSignup && (
-          <input style={inputStyle} placeholder="Full name"
-            value={name} onChange={e => setName(e.target.value)} />
+        {error && (
+          <div style={{
+            background: "var(--danger-light)",
+            border: "1px solid #fca5a5",
+            borderRadius: "var(--radius-sm)",
+            padding: "10px 12px",
+            marginBottom: "16px",
+            fontSize: "12px",
+            color: "var(--danger)"
+          }}>
+            ⚠️ {error}
+          </div>
         )}
-        <input style={inputStyle} type="email" placeholder="Email"
-          value={email} onChange={e => setEmail(e.target.value)} />
-        <input style={inputStyle} type="password" placeholder="Password"
-          value={password} onChange={e => setPassword(e.target.value)}
-          onKeyDown={e => e.key === "Enter" && handleSubmit()} />
 
-        <button onClick={handleSubmit} disabled={loading} style={{
-          padding: "14px", background: "#2563eb", color: "white",
-          border: "none", borderRadius: "8px", fontSize: "15px",
-          cursor: loading ? "not-allowed" : "pointer", fontWeight: "500"
-        }}>
-          {loading ? "Please wait..." : isSignup ? "Create account" : "Sign in"}
-        </button>
+        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          {isSignup && (
+            <div>
+              <label style={{ fontSize: "12px", fontWeight: "700", display: "block", marginBottom: "4px" }}>Full Name</label>
+              <input
+                className="input-field"
+                placeholder="John Doe"
+                value={name}
+                onChange={e => setName(e.target.value)}
+              />
+            </div>
+          )}
+
+          <div>
+            <label style={{ fontSize: "12px", fontWeight: "700", display: "block", marginBottom: "4px" }}>Email Address</label>
+            <input
+              className="input-field"
+              type="email"
+              placeholder="name@domain.com"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label style={{ fontSize: "12px", fontWeight: "700", display: "block", marginBottom: "4px" }}>Password</label>
+            <input
+              className="input-field"
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              onKeyDown={e => e.key === "Enter" && handleSubmit()}
+            />
+          </div>
+
+          <button
+            onClick={handleSubmit}
+            disabled={loading}
+            className="btn-primary"
+            style={{ marginTop: "8px" }}
+          >
+            {loading ? "Signing in..." : isSignup ? "Create Account" : "Sign In"}
+          </button>
+        </div>
+
+        <div style={{ textAlign: "center", marginTop: "16px", paddingTop: "16px", borderTop: "1px solid var(--border)" }}>
+          <button
+            onClick={fillDemo}
+            className="btn-secondary"
+            style={{ fontSize: "12px", padding: "6px 12px", marginBottom: "12px" }}
+          >
+            ⚡ Auto-fill Demo Credentials
+          </button>
+
+          <p style={{ fontSize: "13px", color: "var(--text-muted)", margin: 0 }}>
+            {isSignup ? "Already have an account? " : "New to SnapCart? "}
+            <span
+              onClick={() => { setIsSignup(!isSignup); setError(""); }}
+              style={{ color: "var(--primary)", fontWeight: "700", cursor: "pointer" }}
+            >
+              {isSignup ? "Sign In" : "Sign Up"}
+            </span>
+          </p>
+        </div>
       </div>
-
-      <p style={{ textAlign: "center", marginTop: "20px", fontSize: "14px", color: "#6b7280" }}>
-        {isSignup ? "Already have an account? " : "New here? "}
-        <span
-          onClick={() => { setIsSignup(!isSignup); setError(""); }}
-          style={{ color: "#2563eb", cursor: "pointer", fontWeight: "500" }}>
-          {isSignup ? "Sign in" : "Sign up"}
-        </span>
-      </p>
     </div>
   );
 }
